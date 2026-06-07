@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Proteksi folder uploads (Opsional, agar tidak bisa lihat direktori kosong)
+Options -Indexes
+
+# 1. Menghilangkan ekstensi .php dari URL secara otomatis
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)$ $1.php [L]
+
+# 2. Handle folder index (jika ada)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^index/([^/]+)$ index/$1.php [L]
